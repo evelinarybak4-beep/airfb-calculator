@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>AIRFB Calculator</title>
+<title>R.Flo LAB Calculator</title>
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <style>
@@ -16,12 +16,15 @@
 select{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px 10px;background:var(--soft);color:var(--text);font:inherit}
 .modes{grid-template-columns:repeat(5,minmax(0,1fr))}.modes button{font-size:13px;padding:10px 4px}.help{font-size:12px;color:var(--muted);margin-top:6px}.advanced{border-top:1px solid var(--line);padding-top:13px;margin-top:16px}.advanced .fields{margin-top:12px}.sectiongap{margin-top:16px}.actions button{min-height:44px}.readonly{font-variant-numeric:tabular-nums;font-size:21px;font-weight:750}.note{font-size:13px;color:var(--muted)}.unit-output{background:var(--soft);padding:13px;border-radius:12px;margin-top:12px}
 @media(max-width:380px){.modes{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{font-size:13px}}
-</style>
+
+header .gear{margin-left:auto;font-size:12px;padding:9px;white-space:normal;max-width:112px} .tabs button{font-size:13px;min-height:44px;padding:8px 5px} .tabs{position:static}.side-title{font-size:15px;margin:0 0 12px}.section-caption{font-size:12px;color:var(--muted);margin:8px 0}.recipe-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.recipe-grid .metric{padding:12px}.recipe-row{margin-bottom:10px}.recipe-row:last-child{margin:0}.component-entry{padding:12px 0;border-bottom:1px solid var(--line)}.component-entry:last-child{border-bottom:0}.component-entry .fields{margin-top:7px}.result-note{background:var(--soft);padding:12px;border-radius:10px;margin-top:10px;font-size:13px}.warn{color:var(--danger)}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.small-btn{font-size:12px;padding:8px 10px}button:disabled{opacity:.45;cursor:not-allowed}.result-table td:first-child{white-space:normal;min-width:112px}.result-table td:last-child{white-space:normal;min-width:112px}.result-table th{white-space:normal}.volume-sub{display:block;font-size:12px;margin-top:5px;color:var(--muted)}.background{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.spread{width:100%;margin-top:10px}.badge-simple{display:inline-block;border-radius:7px;padding:3px 7px;font-size:11px;background:var(--soft);color:var(--muted)}.tablewrap{margin-top:8px}.metric small{display:block}.line span{min-width:0}.line b{overflow-wrap:anywhere} @media(max-width:430px){.recipe-grid{grid-template-columns:1fr}.result-table{min-width:440px}.gear{max-width:95px}.logo{width:44px;height:44px;border-radius:12px}header{gap:9px}h1{font-size:23px}.card{padding:14px}.tabs button{font-size:12px}.fields{gap:12px 10px}}
+html[data-theme="light"]{color-scheme:light;--bg:#eef3f6;--card:#fff;--text:#18333f;--muted:#58717c;--line:#dbe5e9;--soft:#f2f6f8;--accent:#176b79;--negative:#2476ab;--positive:#a76516;--danger:#ab3030;--onaccent:#fff}html[data-theme="dark"]{color-scheme:dark;--bg:#101b22;--card:#192831;--text:#e6eff3;--muted:#a9bec8;--line:#354b56;--soft:#223640;--accent:#76d3de;--negative:#83c7f6;--positive:#f2bf78;--danger:#ff9d9d;--onaccent:#10272e}</style>
 </head>
 <body><main>
-<header><div class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="18" height="12" rx="2"/><path d="M22 10v4M11 8l-3 5h5l-2 3"/></svg></div><div><h1>AIRFB Calculator</h1><p class="muted">Розрахунок стека та електролітів</p></div></header>
+<header><div class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="18" height="12" rx="2"/><path d="M22 10v4M11 8l-3 5h5l-2 3"/></svg></div><div><h1>R.Flo LAB</h1><p class="muted">AIRFB Calculator</p></div><button id="settingsToggle" type="button" aria-expanded="false" aria-controls="recipePanel" class="gear">Налаштування</button></header>
 
-<nav class="tabs" aria-label="Модулі"><button data-tab="electrolyte" aria-pressed="true">Електроліти</button><button data-tab="electrical" aria-pressed="false">Електричні параметри</button></nav>
+<section id="recipePanel" class="card" hidden><div class="panel-title"><h2>Стандартна рецептура</h2><button id="closeSettings" class="small-btn">Закрити</button></div><p class="note">Збережіть концентрації Fe²⁺, Fe³⁺, NH₄Cl та H₃BO₃ (моль/л). Вони підставлятимуться у всі калькулятори. Незаповнені поля залишаються порожніми.</p><div id="recipeFields" class="recipe-grid sectiongap"></div><div class="actions"><button id="saveRecipe" class="primary">Зберегти стандарт</button><button id="clearRecipe">Видалити збережений стандарт</button></div><p class="status muted" id="recipeStatus" role="status"></p><p class="help">Зберігається локально в браузері або Telegram WebView, якщо він підтримує сховище. Не синхронізується між пристроями, не шифрується. Копії результатів теж можуть розкривати рецептуру.</p><div class="sectiongap"><label for="themeChoice">Оформлення</label><select id="themeChoice"><option value="auto">Як у пристрої</option><option value="light">Світла тема</option><option value="dark">Темна тема</option></select></div></section>
+<nav class="tabs" aria-label="Модулі"><button data-tab="electrolyte" aria-pressed="true">Електроліти</button><button data-tab="electrical" aria-pressed="false">Електричні параметри</button><button data-tab="weights" aria-pressed="false">Розрахунок наважок</button><button data-tab="adjust" aria-pressed="false">Доведення концентрацій</button></nav>
 <div id="electrolytePage">
 <section class="card">
 <h2>Параметри стека</h2>
@@ -44,21 +47,21 @@ select{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;pa
 <div><label for="cNeg">Fe²⁺ у неголіті</label><input id="cNeg" type="text" inputmode="decimal" placeholder="Концентрація" autocomplete="off"></div>
 <div><label for="cPos">Fe²⁺ у позиліті</label><input id="cPos" type="text" inputmode="decimal" placeholder="Концентрація" autocomplete="off"></div>
 <div><label for="cPos3">Fe³⁺ у позиліті (необов'язково)</label><input id="cPos3" type="text" inputmode="decimal" placeholder="Концентрація" autocomplete="off"></div>
-</div><p class="help">Fe³⁺ не збільшує доступну ємність заряджання.</p></div>
+</div><p class="help">Fe³⁺ не збільшує доступну ємність заряджання.</p><button id="restoreVolRecipe" class="small-btn spread">Підставити стандартні концентрації</button></div>
 <div class="sectiongap"><label for="limitMode">Використання електролітів</label><select id="limitMode"><option value="dod">Однаковий DOD для обох</option><option value="limits">За залишковими концентраціями Fe²⁺</option></select></div>
 <div id="dodBlock"><div class="sliderhead"><label for="dod">DOD, %</label><input id="dod" type="text" inputmode="decimal" value="50"></div><input id="dodRange" aria-label="DOD" type="range" min="1" max="100" step="1" value="50"><div class="scale"><span>1%</span><span>50%</span><span>100%</span></div></div>
 <div id="limitsBlock" class="fields sectiongap" hidden><div><label for="endNeg">Залишок Fe²⁺ неголіту, М</label><input id="endNeg" type="text" inputmode="decimal" autocomplete="off" placeholder="Концентрація"></div><div><label for="endPos">Залишок Fe²⁺ позиліту, М</label><input id="endPos" type="text" inputmode="decimal" autocomplete="off" placeholder="Концентрація"></div></div>
-<div class="sliderhead"><label for="reserve">Додатковий запас, %</label><input id="reserve" type="text" inputmode="decimal" value="0"></div><input id="reserveRange" aria-label="Запас" type="range" min="0" max="100" step="1" value="0"><div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+<div class="sectiongap"><h2>Запас та округлення</h2><div class="fields"><div><label for="reserveMode">Додатковий запас</label><select id="reserveMode"><option value="none">Без запасу</option><option value="percent">У відсотках</option><option value="litres">У літрах</option></select></div><div><label for="roundStep">Округлити вгору до</label><select id="roundStep"><option value="0">Без округлення</option><option value="0.1">0,1 л</option><option value="1" selected>1 л</option><option value="5">5 л</option><option value="10">10 л</option></select></div></div><div id="reservePercent" hidden class="sectiongap"><label for="reserve">Запас, %</label><input id="reserve" type="text" inputmode="decimal" value="0" autocomplete="off"></div><div id="reserveLitres" hidden class="fields sectiongap"><div><label for="reserveNeg">Запас неголіту, л</label><input id="reserveNeg" type="text" inputmode="decimal" value="0" autocomplete="off"></div><div><label for="reservePos">Запас позиліту, л</label><input id="reservePos" type="text" inputmode="decimal" value="0" autocomplete="off"></div></div><p class="help">Спочатку додається запас, потім округлення в більшу сторону. Для малих лабораторних комірок можна вимкнути округлення.</p></div>
 <div class="actions"><button id="reset">Очистити параметри</button></div>
 </section>
 <p id="error" class="error" role="alert" hidden></p>
 <section id="results" class="card" aria-live="polite">
 <h2>Результати розрахунку</h2>
-<div class="metrics"><div class="metric"><small>Неголіт</small><div class="value neg" id="negOut">—</div></div><div class="metric"><small>Позиліт</small><div class="value pos" id="posOut">—</div></div></div>
+<div class="metrics"><div class="metric"><small>Неголіт</small><div class="value neg" id="negOut">—</div><span class="volume-sub" id="baseNegOut">—</span></div><div class="metric"><small>Позиліт</small><div class="value pos" id="posOut">—</div><span class="volume-sub" id="basePosOut">—</span></div></div>
 <div class="total"><small>Загальний об’єм із запасом</small><div id="totalOut" class="value">—</div></div><div class="bar" aria-hidden="true"><span id="negBar"></span><span></span></div>
 <div class="details">
-<div class="line"><span>Використання неголіту / позиліту</span><b id="usageOut">—</b></div>
-<div class="line"><span>Напруга стека</span><b id="stackOut">—</b></div>
+<div class="line"><span>Задане використання неголіту / позиліту</span><b id="usageOut">—</b></div>
+<div class="line"><span>Фактичне розрахункове використання із запасом</span><b id="actualUsageOut">—</b></div><div class="line"><span>Напруга стека</span><b id="stackOut">—</b></div>
 <div class="line"><span>Розрахунковий струм</span><b id="currentOut">—</b></div>
 <div class="line"><span>Потужність стека</span><b id="powerOut">—</b></div>
 <div class="line"><span>Електрична ємність циклу</span><b id="capacityOut">—</b></div>
@@ -67,11 +70,11 @@ select{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;pa
 <div class="line"><span>Маса Fe на комірку</span><b id="massCellOut">—</b></div>
 <div class="line"><span>Співвідношення нег. : поз.</span><b id="ratioOut">—</b></div>
 </div>
-<div class="details"><label><input id="includeChem" type="checkbox" autocomplete="off"> Включити концентрації у скопійований звіт</label><p class="muted" style="font-size:12px">За іншими параметрами звіту концентрації теж можна відновити. Не поширюйте конфіденційні результати.</p></div><div class="actions"><button id="copy" class="primary" type="button">Копіювати результат</button></div><p id="status" class="status muted" role="status"></p>
+<div class="details"><label><input id="includeChem" type="checkbox" autocomplete="off"> Включити концентрації у скопійований звіт</label><p class="muted" style="font-size:12px">За іншими параметрами звіту концентрації теж можна відновити. Не поширюйте конфіденційні результати.</p></div><div class="actions"><button id="copy" class="primary" type="button">Копіювати результат</button><button id="toWeights">Розрахувати наважки</button></div><p id="status" class="status muted" role="status"></p>
 </section>
 <section id="comparison" class="card"><h2>Порівняння DOD</h2><p class="muted">Однаковий DOD для обох електролітів. Усі об’єми в літрах, включно із запасом.</p><div class="tablewrap"><table><thead><tr><th>DOD</th><th>Неголіт</th><th>Позиліт</th><th>Разом</th></tr></thead><tbody id="dodTable"></tbody></table></div></section>
 
-<section class="card"><details><summary>Формули та припущення</summary><p>I = j × S / 1000; Q = I × t; U = N × u; P = I × U / 1000; E = Q × U / 1000.</p><p>V<sub>neg</sub> = N × Q × 3600 / (2 × F × ΔC<sub>neg</sub>) × (1 + r); V<sub>pos</sub> = N × Q × 3600 / (F × ΔC<sub>pos</sub>) × (1 + r).</p><p>F = 96 485 Кл/моль. ΔC = Cпоч × DOD або Cпоч − Cкін. DOD означає використану частку доступної ємності заряджання. N — кількість однакових послідовно з’єднаних комірок. r — додатковий запас як частка.</p><p>Для CC заряд дорівнює I × t. Для циклу зі стадією CV використовуйте фактичні А·год з тестера. Напруга у розрахунках потужності та енергії — середня робоча, а не максимальна напруга. Не враховано побічні реакції, гідравлічний залишок, кросовер та обмеження осадження Fe.</p></details></section>
+<section class="card"><details><summary>Формули та припущення</summary><p>I = j × S / 1000; Q = I × t; U = N × u; P = I × U / 1000; E = Q × U / 1000.</p><p>V<sub>neg</sub> = N × Q × 3600 / (2 × F × ΔC<sub>neg</sub>); V<sub>pos</sub> = N × Q × 3600 / (F × ΔC<sub>pos</sub>).</p><p>F = 96 485 Кл/моль. ΔC = Cпоч × DOD або Cпоч − Cкін. DOD означає використану частку доступної ємності заряджання. N — кількість однакових послідовно з’єднаних комірок. До базового об’єму окремо застосовуються запас та округлення.</p><p>Для CC заряд дорівнює I × t. Для циклу зі стадією CV використовуйте фактичні А·год з тестера. Напруга у розрахунках потужності та енергії — середня робоча, а не максимальна напруга. Не враховано побічні реакції, гідравлічний залишок, кросовер та обмеження осадження Fe.</p></details></section>
 </div>
 <div id="electricalPage" hidden>
 <section class="card"><h2>Електричний калькулятор</h2><p class="note">Виберіть відомі величини. Інші параметри будуть обчислені, якщо даних достатньо.</p>
@@ -91,23 +94,43 @@ select{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;pa
 <p class="help">Вказуйте напругу всього стека. Можна заповнити лише два поля, щоб отримати частковий результат.</p>
 <p class="error" id="convError" hidden></p>
 <div class="metrics sectiongap" id="convResults"></div>
-<div class="actions"><button id="convCopy" class="primary">Копіювати результат</button><button id="convReset">Очистити</button></div>
+<div class="actions"><button id="convCopy" class="primary">Копіювати результат</button><button id="convReset">Очистити</button><button id="convToVolumes">Перенести А·год в електроліти</button></div>
 <p id="convStatus" class="status muted"></p>
 <details><summary>Формули</summary><p>P (кВт) = I × U / 1000; Q (А·год) = I × t; E (кВт·год) = P × t = Q × U / 1000.</p><p>Перерахунок за сталої або відповідної середньої напруги та струму. Ємність у А·год і енергія у кВт·год не є однаковими величинами.</p></details></section>
 <section class="card"><h2>Конвертер одиниць</h2><label for="unitKind">Величина</label><select id="unitKind"><option value="current">Струм</option><option value="power">Потужність</option><option value="charge">Електрична ємність</option><option value="energy">Енергія</option><option value="time">Час</option><option value="voltage">Напруга</option></select>
 <div class="fields sectiongap"><div><label for="unitValue">Значення</label><input id="unitValue" type="text" inputmode="decimal" placeholder="Значення" autocomplete="off"></div><div><label for="unitFrom">Одиниця</label><select id="unitFrom"></select></div></div>
 <div id="unitResults" class="unit-output"><small>Введіть значення</small></div>
 </section></div>
-<footer>AIRFB • v1.2 · Розрахунки локальні, без запису введених даних у сховище та без мережевих запитів. Публічний сайт не забезпечує контроль доступу.</footer></main>
+<div id="weightsPage" hidden>
+<section class="card"><h2>Розрахунок наважок</h2><p class="note">Задайте кінцеві об'єми. Концентрації підставляються зі стандартної рецептури, але можуть бути змінені для цього розрахунку.</p>
+<div class="fields sectiongap"><div><label for="wVolumeN">Об’єм неголіту, л</label><input id="wVolumeN" type="text" inputmode="decimal" autocomplete="off" placeholder="л"></div><div><label for="wVolumeP">Об’єм позиліту, л</label><input id="wVolumeP" type="text" inputmode="decimal" autocomplete="off" placeholder="л"></div></div><p class="help">Можна ввести лише один об’єм. Для другого електроліту розрахунок не виконуватиметься.</p><button id="restoreWeightsRecipe" class="small-btn spread">Підставити стандартні концентрації</button></section>
+<div id="weightSides"></div>
+<section class="card"><div class="actions"><button id="wCopy" class="primary">Копіювати наважки</button><button id="wReset">Очистити об’єми</button></div><div class="actions"><button id="wToAdjustN">Доведення неголіту</button><button id="wToAdjustP">Доведення позиліту</button></div><p id="wStatus" class="status muted" role="status"></p><p class="help">Наважки розраховано для зазначених гідратів. Після розчинення доведіть до кінцевого об’єму; об’єми води та розчинів не обов’язково адитивні. Не враховано розчинність, можливі осади та окиснення Fe²⁺.</p></section>
+</div>
+<div id="adjustPage" hidden>
+<section class="card"><h2>Доведення концентрацій</h2><div class="fields"><div><label for="adjSide">Електроліт</label><select id="adjSide"><option value="N">Неголіт</option><option value="P">Позиліт</option></select></div><div><label for="adjScope">Компоненти</label><select id="adjScope"></select></div><div><label for="actualVol">Фактичний об'єм</label><input id="actualVol" type="text" inputmode="decimal" autocomplete="off" placeholder="Об’єм"></div><div><label for="plannedVol">Плановий об'єм</label><input id="plannedVol" type="text" inputmode="decimal" autocomplete="off" placeholder="Об’єм"></div><div><label for="adjUnit">Одиниця об’ємів</label><select id="adjUnit"><option value="ml">мл</option><option value="l">л</option></select></div></div><button id="restoreAdjustRecipe" class="small-btn spread">Підставити стандартні цільові концентрації</button><div id="adjustInputs" class="sectiongap"></div><p class="help">Виберіть один компонент або всі. У режимі «Всі» потрібно ввести фактичні концентрації кожного компонента. Цільові концентрації можна редагувати.</p>
+<details class="background" id="adjStockDetails"><summary>Альтернатива сухій солі: фон FeCl₂</summary><div class="fields sectiongap"><div><label for="adjStockFe">Fe²⁺ у фоні, М</label><input id="adjStockFe" type="text" inputmode="decimal" autocomplete="off" placeholder="Необов’язково"></div><div><label for="adjStockType">Склад фону</label><select id="adjStockType"><option value="pure">Лише FeCl₂</option><option value="mixed">Містить інші компоненти</option></select></div></div><div id="adjStockOthers" class="fields sectiongap" hidden></div></details>
+<div class="actions"><button id="aReset">Очистити виміряні дані</button></div></section>
+<section class="card" id="adjResults" hidden aria-live="polite"><h2>Рекомендації з доведення</h2><div class="metrics"><div class="metric"><small>Плановий об'єм</small><div id="adjPlannedOut" class="readonly">—</div></div><div class="metric"><small>Рекомендований кінцевий об'єм</small><div id="adjFinalOut" class="readonly">—</div></div></div><div id="adjVolumeNote" class="result-note"></div><div class="tablewrap"><table class="result-table"><thead><tr><th>Компонент</th><th>На плановий об’єм, М</th><th>Ціль, М</th><th>Додати сухої солі</th></tr></thead><tbody id="adjTable"></tbody></table></div><div id="adjStockResult" class="result-note" hidden></div><div class="actions"><button id="aCopy" class="primary">Копіювати рекомендації</button></div><p id="aStatus" class="status muted" role="status"></p><p class="help">Матеріальний баланс, без видалення речовин. Якщо запропонований кінцевий об'єм більший за плановий, отримати планові концентрації в початково заданому об’ємі лише додаванням неможливо. Фактичний кінцевий об’єм контролюйте після розчинення.</p></section><p id="adjError" class="error" hidden role="alert"></p></div>
+<footer>R.Flo LAB • v2.0 · Розрахунки локальні. Лише стандартна рецептура й тема зберігаються за вашим вибором. Публічний сайт не забезпечує контроль доступу.</footer></main>
 <script>
 'use strict';
 const F=96485,M_FE=55.845;
 const positive=v=>Number.isFinite(v)&&v>0;
+function applyReserve(v,x,side){
+  if(x.reserveMode==='percent')v*=1+x.reserve/100;
+  else if(x.reserveMode==='litres')v+=side==='N'?x.reserveNeg:x.reservePos;
+  const step=Number(x.roundStep)||0;
+  if(![0,0.1,1,5,10].includes(step))throw Error('Невірний крок округлення.');
+  if(step){const n=v/step;return Number((Math.max(1,Math.ceil(n-1e-10))*step).toPrecision(14));}
+  return v;
+}
 function calculate(x){
   const {mode,area,density,current,power,capacity,energy,time,cells,voltage,dod,reserve,cNeg,cPos,cPos3,limitMode,endNeg,endPos}=x;
   if(!positive(cells)||!Number.isInteger(cells))throw Error('Вкажіть цілу додатну кількість комірок.');
   if(!positive(cNeg)||!positive(cPos)||(!Number.isNaN(cPos3)&&(!Number.isFinite(cPos3)||cPos3<0)))throw Error('Вкажіть додатні концентрації Fe²⁺ та невід’ємну Fe³⁺, якщо задано.');
-  if(!Number.isFinite(reserve)||reserve<0||reserve>100)throw Error('Запас має бути 0–100%.');
+  if(x.reserveMode==='percent'&&(!Number.isFinite(reserve)||reserve<0))throw Error('Запас має бути невід’ємним.');
+  if(x.reserveMode==='litres'&&![x.reserveNeg,x.reservePos].every(v=>Number.isFinite(v)&&v>=0))throw Error('Запас у літрах має бути невід’ємним.');
   let dn,dp;
   if(limitMode==='limits'){
     if(!Number.isFinite(endNeg)||!Number.isFinite(endPos)||endNeg<0||endPos<0||endNeg>=cNeg||endPos>=cPos)throw Error('Залишкові концентрації мають бути невід’ємними і нижчими за початкові.');
@@ -136,9 +159,10 @@ function calculate(x){
   }
   if(!positive(Q))throw Error('Вкажіть додатний заряд циклу.');
   const I=positive(time)?Q/time:null;
-  const charge=Q*cells*3600, reserveFactor=1+reserve/100;
-  const neg=charge/(2*F*dn)*reserveFactor,pos=charge/(F*dp)*reserveFactor,mass=charge*M_FE/(2*F*1000);
-  const r={U,Q,I,P:U!==null&&I!==null?U*I/1000:null,E:U!==null?Q*U/1000:null,neg,pos,total:neg+pos,mass,massCell:mass/cells,ratio:pos/neg,usageNeg:100*dn/cNeg,usagePos:100*dp/cPos};
+  const charge=Q*cells*3600;
+  const baseNeg=charge/(2*F*dn),basePos=charge/(F*dp);
+  const neg=applyReserve(baseNeg,x,'N'),pos=applyReserve(basePos,x,'P'),mass=charge*M_FE/(2*F*1000);
+  const r={U,Q,I,P:U!==null&&I!==null?U*I/1000:null,E:U!==null?Q*U/1000:null,neg,pos,baseNeg,basePos,total:neg+pos,mass,massCell:mass/cells,ratio:pos/neg,usageNeg:100*dn/cNeg,usagePos:100*dp/cPos};
   if(!Object.values(r).every(v=>v===null||Number.isFinite(v)))throw Error('Значення завеликі.');
   return r;
 }
@@ -160,13 +184,13 @@ const $=id=>document.getElementById(id);
 const numeric=s=>{s=String(s).trim().replace(',','.');return /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)?Number(s):NaN;};
 const fmt=(v,d=4)=>v===null||!Number.isFinite(v)?'—':v.toLocaleString('uk-UA',{maximumFractionDigits:d});
 const editable=v=>String(Number(v.toPrecision(12))).replace('.',',');
-const fieldIds=['area','density','current','power','capacity','energy','time','cells','voltage','dod','reserve','cNeg','cPos','cPos3','endNeg','endPos'];
+const fieldIds=['area','density','current','power','capacity','energy','time','cells','voltage','dod','reserve','reserveNeg','reservePos','cNeg','cPos','cPos3','endNeg','endPos'];
 let mode='area',last=null;
 function readInput(){
   const values=Object.fromEntries(fieldIds.map(id=>[id,numeric($(id).value)]));
   // distinguish invalid typed optional values from genuine blanks
   for(const id of ['time','voltage','cPos3'])if($(id).value.trim()&&Number.isNaN(values[id]))throw Error('Перевірте числові значення.');
-  return {mode,limitMode:$('limitMode').value,...values};
+  return {mode,limitMode:$('limitMode').value,reserveMode:$('reserveMode').value,roundStep:Number($('roundStep').value),...values};
 }
 function setOut(id,v,u,d=2){$(id).textContent=v===null?'—':fmt(v,d)+' '+u;}
 function selectMode(next){
@@ -187,12 +211,13 @@ function render(){
   const pre=mode==='area'&&positive(a)&&positive(j)?a*j/1000:mode==='current'&&positive(i)?i:null;
   $('ccPreview').hidden=pre===null;
   if(pre!==null)$('previewI').textContent=fmt(pre)+' А';
+  $('reservePercent').hidden=$('reserveMode').value!=='percent';$('reserveLitres').hidden=$('reserveMode').value!=='litres';
   const limits=$('limitMode').value==='limits';
   $('dodBlock').hidden=limits;$('limitsBlock').hidden=!limits;
   try{
     const x=readInput(),r=calculate(x);last={input:x,result:r};
     $('error').hidden=true;$('results').hidden=false;$('comparison').hidden=false;
-    setOut('negOut',r.neg,'л',3);setOut('posOut',r.pos,'л',3);setOut('totalOut',r.total,'л',3);
+    $('negOut').textContent=showVolume(r.neg);$('posOut').textContent=showVolume(r.pos);$('totalOut').textContent=showVolume(r.total);$('baseNegOut').textContent='Без запасу: '+showVolume(r.baseNeg);$('basePosOut').textContent='Без запасу: '+showVolume(r.basePos);$('actualUsageOut').textContent=fmt(r.usageNeg*r.baseNeg/r.neg,2)+'% / '+fmt(r.usagePos*r.basePos/r.pos,2)+'%';
     setOut('stackOut',r.U,'В',3);setOut('currentOut',r.I,'А',3);setOut('powerOut',r.P,'кВт',4);setOut('capacityOut',r.Q,'А·год',3);setOut('energyOut',r.E,'кВт·год',4);setOut('massOut',r.mass,'кг',3);setOut('massCellOut',r.massCell,'кг',3);
     $('usageOut').textContent=fmt(r.usageNeg,2)+'% / '+fmt(r.usagePos,2)+'%';$('ratioOut').textContent='1 : '+fmt(r.ratio,3);$('negBar').style.width=100*r.neg/r.total+'%';
     const body=$('dodTable');body.replaceChildren();
@@ -205,21 +230,23 @@ function render(){
     }
   }catch(e){last=null;$('error').textContent=e.message;$('error').hidden=false;$('results').hidden=true;$('comparison').hidden=true;}
 }
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('[data-tab]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
-  $('electrolytePage').hidden=b.dataset.tab!=='electrolyte';$('electricalPage').hidden=b.dataset.tab!=='electrical';
-}));
+function openTab(tab){
+  for(const name of ['electrolyte','electrical','weights','adjust'])$(name+'Page').hidden=name!==tab;
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
+  window.scrollTo?.(0,0);
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>openTab(b.dataset.tab)));
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>selectMode(b.dataset.mode)));
 for(const id of fieldIds)$(id).addEventListener('input',()=>{
-  if(['dod','reserve'].includes(id)){const v=numeric($(id).value);if(Number.isFinite(v))$(id+'Range').value=v;}
+  if(id==='dod'){const v=numeric($(id).value);if(Number.isFinite(v))$(id+'Range').value=v;}
   render();
 });
-for(const id of ['dod','reserve'])$(id+'Range').addEventListener('input',()=>{$(id).value=$(id+'Range').value;render();});
-$('limitMode').addEventListener('change',render);
+for(const id of ['dod'])$(id+'Range').addEventListener('input',()=>{$(id).value=$(id+'Range').value;render();});
+$('limitMode').addEventListener('change',render);$('reserveMode').addEventListener('change',render);$('roundStep').addEventListener('change',render);
 $('resetJ').addEventListener('click',()=>{$('density').value='50';render();});
 $('reset').addEventListener('click',()=>{
-  fieldIds.forEach(id=>$(id).value='');Object.entries({density:'50',dod:'50',reserve:'0'}).forEach(([id,v])=>$(id).value=v);
-  $('includeChem').checked=false;$('limitMode').value='dod';$('advanced').open=false;$('dodRange').value=50;$('reserveRange').value=0;selectMode('area');
+  fieldIds.forEach(id=>$(id).value='');Object.entries({density:'50',dod:'50',reserve:'0',reserveNeg:'0',reservePos:'0'}).forEach(([id,v])=>$(id).value=v);
+  $('includeChem').checked=false;$('limitMode').value='dod';$('advanced').open=false;$('dodRange').value=50;$('reserveMode').value='none';$('roundStep').value='1';restoreVol();selectMode('area');
 });
 async function copyText(text,status){
   try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(text);status.textContent='Скопійовано.';}
@@ -227,7 +254,7 @@ async function copyText(text,status){
 }
 $('copy').addEventListener('click',()=>{
   if(!last)return;const {input:x,result:r}=last;
-  const rows=['AIRFB — теоретичний розрахунок','Комірки: '+x.cells,'Ємність: '+fmt(r.Q)+' А·год','Неголіт: '+fmt(r.neg)+' л','Позиліт: '+fmt(r.pos)+' л','Разом: '+fmt(r.total)+' л','Використання неголіту / позиліту: '+fmt(r.usageNeg)+'% / '+fmt(r.usagePos)+'%','Запас: '+fmt(x.reserve)+'%'];
+  const rows=['AIRFB — теоретичний розрахунок','Комірки: '+x.cells,'Ємність: '+fmt(r.Q)+' А·год','Неголіт: '+fmt(r.neg)+' л','Позиліт: '+fmt(r.pos)+' л','Разом: '+fmt(r.total)+' л','Використання неголіту / позиліту: '+fmt(r.usageNeg)+'% / '+fmt(r.usagePos)+'%','Базові об’єми: '+showVolume(r.baseNeg)+' / '+showVolume(r.basePos),'Запас: '+(x.reserveMode==='percent'?fmt(x.reserve)+'%':x.reserveMode==='litres'?fmt(x.reserveNeg)+' / '+fmt(x.reservePos)+' л':'без запасу')+'; округлення: '+(x.roundStep?fmt(x.roundStep)+' л':'без округлення')];
   for(const [name,v,u] of [['Струм',r.I,'А'],['Напруга стека',r.U,'В'],['Потужність',r.P,'кВт'],['Енергія',r.E,'кВт·год'],['Час',x.time,'год'],['Маса Fe',r.mass,'кг']])if(Number.isFinite(v))rows.push(name+': '+fmt(v)+' '+u);
   if($('includeChem').checked)rows.push('Fe²⁺ неголіт: '+x.cNeg+' М','Fe²⁺ позиліт: '+x.cPos+' М',...(Number.isFinite(x.cPos3)?['Fe³⁺ позиліт: '+x.cPos3+' М']:[]));
   copyText(rows.join('\n'),$('status'));
@@ -274,5 +301,265 @@ function renderUnits(){
   }
 }
 $('unitKind').addEventListener('change',buildUnits);$('unitFrom').addEventListener('change',renderUnits);$('unitValue').addEventListener('input',renderUnits);
+// Shared components and material balance. Concentrations are never embedded in the public source.
+const REAGENTS={fe2:{formula:'FeCl₂·4H₂O',label:'Fe²⁺',M:198.81},fe3:{formula:'FeCl₃·6H₂O',label:'Fe³⁺',M:270.30},nh:{formula:'NH₄Cl',label:'NH₄Cl',M:53.49},bor:{formula:'H₃BO₃',label:'H₃BO₃',M:61.83}};
+const SIDES={N:['fe2','nh','bor'],P:['fe2','fe3','nh','bor']};
+const sideName=s=>s==='N'?'Неголіт':'Позиліт';
+const nonnegative=v=>Number.isFinite(v)&&v>=0;
+const near0=x=>Math.abs(x)<1e-9;
+const showMass=g=>g>=1000?fmt(g,3)+' г ('+fmt(g/1000,4)+' кг)':fmt(g,3)+' г';
+const showVolume=v=>v<1?fmt(v*1000,3)+' мл ('+fmt(v,6)+' л)':fmt(v,4)+' л';
+const safeEditable=v=>Number.isFinite(v)?(String(Number(v.toPrecision(13))).includes('e')?v.toFixed(14).replace(/\.?0+$/,'')||'0':String(Number(v.toPrecision(13)))).replace('.',','):'';
+function buildBalance(volume,targets,existing={},stock={},stockVol=0){
+  if(!positive(volume)||!nonnegative(stockVol)||stockVol>volume+1e-10)throw Error('Перевірте кінцевий об’єм або об’єм фону.');
+  return Object.keys(targets).map(k=>{
+    const target=targets[k],n=existing[k]??0,c=stock[k]??0;
+    if(![target,n,c].every(nonnegative))throw Error('Концентрації та кількості речовини мають бути невід’ємними.');
+    const deficit=target*volume-n-c*stockVol;
+    if(!Number.isFinite(deficit))throw Error('Значення завеликі для розрахунку.');
+    return {key:k,target,initial:n,stockMoles:c*stockVol,needed:target*volume,delta:deficit,mass:Math.max(0,deficit)*REAGENTS[k].M};
+  });
+}
+function prepPlan(V,targets,method,stock={},manual=null){
+  let stockVol=0,notice='';
+  if(method==='stock'){
+    if(!positive(stock.fe2))throw Error('Введіть додатну концентрацію Fe²⁺ у фоні.');
+    if(!Object.values(stock).every(nonnegative))throw Error('Концентрації фону мають бути невід’ємними.');
+    // Automatic mode prioritizes using the stock without exceeding any target or total volume.
+    const maxFe=V*targets.fe2/stock.fe2;
+    const bounds=Object.keys(targets).filter(k=>stock[k]>0).map(k=>V*targets[k]/stock[k]);
+    const maxVol=Math.min(V,...bounds);
+    stockVol=manual===null?Math.min(maxFe,maxVol):manual;
+    if(!nonnegative(stockVol)||stockVol>V+1e-10)throw Error('Об’єм фонового розчину перевищує заданий кінцевий об’єм.');
+    if(stockVol>maxVol+1e-9)throw Error('Завеликий об’єм фону: він внесе надлишок щонайменше одного компонента. Допустимий об’єм — '+showVolume(maxVol)+'.');
+    if(stockVol+1e-9<maxFe)notice='Частину Fe²⁺ необхідно внести сухою сіллю: фоновий розчин обмежено кінцевим об’ємом або іншими компонентами.';
+    if(stockVol>=V-1e-9)notice+=' Увесь номінальний об’єм зайнято фоном. Додавання солі може потребувати зменшення об’єму фону й повторного розрахунку.';
+  }
+  return {volume:V,stockVol,notice:notice.trim(),rows:buildBalance(V,targets,{},stock,stockVol)};
+}
+function adjustmentPlan(Va,Vp,targets,actual){
+  if(!positive(Va)||!positive(Vp))throw Error('Введіть додатні значення фактичного та планового об’ємів.');
+  if(!Object.keys(targets).length)throw Error('Виберіть компонент.');
+  const n={};let Vf=Math.max(Vp,Va);
+  for(const k of Object.keys(targets)){
+    if(!nonnegative(targets[k])||!nonnegative(actual[k]))throw Error('Введіть невід’ємні фактичну й цільову концентрації для всіх вибраних компонентів.');
+    n[k]=Va*actual[k];
+    if(targets[k]===0&&n[k]>0)throw Error('Ціль 0 М для '+REAGENTS[k].label+' неможливо отримати скінченним розведенням: потрібне видалення компонента.');
+    if(targets[k]>0)Vf=Math.max(Vf,n[k]/targets[k]);
+  }
+  if(!Number.isFinite(Vf))throw Error('Значення завеликі.');
+  const rows=buildBalance(Vf,targets,n).map(r=>({...r,actual:actual[r.key],onPlan:n[r.key]/Vp,onFinal:n[r.key]/Vf}));
+  return {Va,Vp,Vf,rows,n,targets,waterSpace:Vf-Va};
+}
+function stockCorrection(plan,stock){
+  if(!positive(stock.fe2)||!plan.rows.some(r=>r.key==='fe2'))throw Error('Для фону потрібна додатна концентрація Fe²⁺ та вибраний Fe²⁺.');
+  const r=plan.rows.find(r=>r.key==='fe2');
+  if(r.delta<=1e-9)return {stockVol:0,rows:plan.rows,notice:'Дефіциту Fe²⁺ немає; фон не потрібен.'};
+  const required=r.delta/stock.fe2;
+  const maxVol=Math.max(0,Math.min(plan.waterSpace,...plan.rows.filter(x=>stock[x.key]>0).map(x=>Math.max(0,x.delta)/stock[x.key])));
+  // Keep the recommended final volume fixed. If stock cannot supply all Fe, calculate dry salt for the remaining deficit.
+  const stockVol=Math.min(required,maxVol);
+  const rows=buildBalance(plan.Vf,plan.targets,plan.n,stock,stockVol);
+  let notice=stockVol+1e-9<required?'Увесь дефіцит неможливо покрити фоном за цього об’єму/складу; нижче допустимий за матеріальним балансом комбінований варіант.':'Фон покриває весь дефіцит Fe²⁺.';
+  if(stockVol>=plan.waterSpace-1e-9&&stockVol>0)notice+=' Номінальний запас об’єму вичерпано; внесення солей може змінити об’єм, перевірте фактичний результат.';
+  return {stockVol,required,rows,notice};
+}
+const STORE='rflo.lab.recipe.v2',THEME='rflo.lab.theme.v2';
+let recipe={N:{},P:{}};
+function localGet(k){try{return localStorage.getItem(k);}catch{return null;}}
+function localSet(k,v){try{localStorage.setItem(k,v);return true;}catch{return false;}}
+function localRemove(k){try{localStorage.removeItem(k);return true;}catch{return false;}}
+try{
+  const stored=JSON.parse(localGet(STORE)||'null');
+  if(stored&&typeof stored==='object')for(const side of Object.keys(SIDES))for(const k of SIDES[side])if(nonnegative(stored[side]?.[k]))recipe[side][k]=stored[side][k];
+}catch{}
+const defaultsFor=(side,k)=>safeEditable(recipe[side][k]);
+function fieldMarkup(id,label,placeholder='моль/л'){
+  return '<div><label for="'+id+'">'+label+'</label><input id="'+id+'" type="text" inputmode="decimal" autocomplete="off" placeholder="'+placeholder+'"></div>';
+}
+function readRequired(id,label){
+  const v=numeric($(id).value);if(!nonnegative(v))throw Error('Перевірте поле «'+label+'».');return v;
+}
+function setField(id,val){$(id).value=typeof val==='number'?safeEditable(val):val??'';}
+function setRecipePanel(open){
+  $('recipePanel').hidden=!open;$('settingsToggle').setAttribute('aria-expanded',String(open));
+}
+$('settingsToggle').addEventListener('click',()=>setRecipePanel($('recipePanel').hidden));
+$('closeSettings').addEventListener('click',()=>setRecipePanel(false));
+$('recipeFields').innerHTML=Object.keys(SIDES).map(side=>'<div class="metric"><h3 class="side-title '+(side==='N'?'neg':'pos')+'">'+sideName(side)+'</h3>'+SIDES[side].map(k=>'<div class="recipe-row">'+fieldMarkup('r'+side+k,REAGENTS[k].label)+'</div>').join('')+'</div>').join('');
+function populateRecipeSettings(){for(const side of Object.keys(SIDES))for(const k of SIDES[side])setField('r'+side+k,defaultsFor(side,k));}
+function restoreVol(){
+  for(const [id,side,k] of [['cNeg','N','fe2'],['cPos','P','fe2'],['cPos3','P','fe3']])setField(id,defaultsFor(side,k));
+}
+function restoreWeights(){
+  for(const side of Object.keys(SIDES))for(const k of SIDES[side])setField('w'+side+k,defaultsFor(side,k));
+}
+function restoreAdjustment(){
+  for(const side of Object.keys(SIDES))for(const k of SIDES[side])setField('at'+side+k,defaultsFor(side,k));
+}
+function applyRecipe(){restoreVol();restoreWeights();restoreAdjustment();render();renderWeights();renderAdj();}
+$('saveRecipe').addEventListener('click',()=>{
+  try{
+    const next={N:{},P:{}};
+    for(const side of Object.keys(SIDES))for(const k of SIDES[side]){
+      const id='r'+side+k;if(!$(id).value.trim())continue;
+      const v=readRequired(id,sideName(side)+' '+REAGENTS[k].label);
+      if(k==='fe2'&&v<=0)throw Error('Стандартна концентрація Fe²⁺ має бути > 0.');
+      next[side][k]=v;
+    }
+    if(!Object.keys(next.N).length&&!Object.keys(next.P).length)throw Error('Введіть хоча б одну концентрацію.');
+    recipe=next;
+    const ok=localSet(STORE,JSON.stringify(recipe));applyRecipe();
+    $('recipeStatus').textContent=ok?'Стандарт збережено на цьому пристрої; підставлено до калькуляторів.':'Стандарт підставлено лише на цю сесію: локальне сховище недоступне.';
+  }catch(e){$('recipeStatus').textContent=e.message;}
+});
+$('clearRecipe').addEventListener('click',()=>{
+  const ok=localRemove(STORE);recipe={N:{},P:{}};populateRecipeSettings();applyRecipe();
+  $('recipeStatus').textContent=ok?'Стандарт видалено, поля очищено.':'Поля очищено для цієї сесії, але видалити записи сховища не вдалося.';
+});
+$('restoreVolRecipe').addEventListener('click',()=>{restoreVol();render();});
+$('restoreWeightsRecipe').addEventListener('click',()=>{restoreWeights();renderWeights();});
+$('restoreAdjustRecipe').addEventListener('click',()=>{restoreAdjustment();renderAdj();});
+function applyTheme(theme){
+  if(!['auto','light','dark'].includes(theme))theme='auto';
+  document.documentElement.dataset.theme=theme;$('themeChoice').value=theme;
+}
+applyTheme(localGet(THEME)||'auto');
+$('themeChoice').addEventListener('change',()=>{applyTheme($('themeChoice').value);localSet(THEME,$('themeChoice').value);});
+// Preparation
+let weightsLast={};
+$('weightSides').innerHTML=Object.keys(SIDES).map(side=>'<section class="card"><h2 class="'+(side==='N'?'neg':'pos')+'">'+sideName(side)+'</h2><div class="fields">'+SIDES[side].map(k=>fieldMarkup('w'+side+k,REAGENTS[k].label+', М')).join('')+'</div><div class="sectiongap"><label for="wm'+side+'">Джерело Fe²⁺</label><select id="wm'+side+'"><option value="solid">Суха сіль FeCl₂·4H₂O</option><option value="stock">Фоновий розчин FeCl₂</option></select></div><div id="wb'+side+'" class="background" hidden><div class="fields">'+fieldMarkup('ws'+side+'fe2','Fe²⁺ у фоні, М')+fieldMarkup('wv'+side,'Об’єм фону, л (необов’язково)','Автоматично')+'</div><div class="sectiongap"><label for="wst'+side+'">Склад фону</label><select id="wst'+side+'"><option value="pure">Лише FeCl₂</option><option value="mixed">Містить інші компоненти</option></select></div><div id="wo'+side+'" class="fields sectiongap" hidden>'+SIDES[side].filter(k=>k!=='fe2').map(k=>fieldMarkup('ws'+side+k,REAGENTS[k].label+' у фоні, М')).join('')+'</div><p class="help">Якщо об’єм фону залишено порожнім, він розраховується автоматично з урахуванням інших компонентів. За необхідності додається суха сіль.</p></div><p id="we'+side+'" class="status muted" role="status"></p><div id="wr'+side+'" hidden><div id="wbgout'+side+'" class="result-note" hidden></div><div class="tablewrap"><table class="result-table"><thead><tr><th>Реагент</th><th>М, г/моль</th><th>Наважка</th></tr></thead><tbody id="wt'+side+'"></tbody></table></div></div></section>').join('');
+function makeRow(values,root){
+  const row=document.createElement('tr');for(const val of values){const cell=document.createElement('td');cell.textContent=val;row.append(cell);}root.append(row);
+}
+function renderWeights(){
+  weightsLast={};$('wStatus').textContent='';
+  for(const side of Object.keys(SIDES)){
+    const method=$('wm'+side).value,mixed=$('wst'+side).value==='mixed';
+    $('wb'+side).hidden=method!=='stock';$('wo'+side).hidden=!mixed;
+    $('wr'+side).hidden=true;$('we'+side).classList?.remove('error');
+    const raw=$('wVolume'+side).value.trim();
+    if(!raw){$('we'+side).textContent='Введіть кінцевий об’єм для розрахунку.';continue;}
+    try{
+      const V=numeric(raw);if(!positive(V))throw Error('Кінцевий об’єм має бути додатним.');
+      const targets=Object.fromEntries(SIDES[side].map(k=>[k,readRequired('w'+side+k,REAGENTS[k].label)]));
+      let bg={},manual=null;
+      if(method==='stock'){
+        bg.fe2=readRequired('ws'+side+'fe2','Fe²⁺ у фоні');
+        if(mixed)for(const k of SIDES[side].filter(k=>k!=='fe2'))bg[k]=readRequired('ws'+side+k,REAGENTS[k].label+' у фоні');
+        if($('wv'+side).value.trim())manual=readRequired('wv'+side,'Об’єм фону');
+      }
+      const r=prepPlan(V,targets,method,bg,manual);weightsLast[side]=r;
+      $('we'+side).textContent='Кінцевий об’єм: '+showVolume(V);
+      $('wr'+side).hidden=false;$('wbgout'+side).hidden=method!=='stock';
+      $('wbgout'+side).textContent='Взяти фону FeCl₂: '+showVolume(r.stockVol)+'. Довести до '+showVolume(V)+'. '+r.notice;
+      const table=$('wt'+side);table.replaceChildren();
+      for(const row of r.rows)makeRow([REAGENTS[row.key].formula,fmt(REAGENTS[row.key].M,2),showMass(row.mass)],table);
+    }catch(e){$('we'+side).textContent=e.message;$('we'+side).classList?.add('error');}
+  }
+}
+for(const side of Object.keys(SIDES)){
+  for(const id of ['wVolume'+side,'wv'+side,...SIDES[side].flatMap(k=>['w'+side+k,'ws'+side+k])])$(id).addEventListener('input',renderWeights);
+  for(const id of ['wm'+side,'wst'+side])$(id).addEventListener('change',renderWeights);
+}
+$('toWeights').addEventListener('click',()=>{
+  if(!last)return;
+  setField('wVolumeN',last.result.neg);setField('wVolumeP',last.result.pos);
+  setField('wNfe2',last.input.cNeg);setField('wPfe2',last.input.cPos);if(Number.isFinite(last.input.cPos3))setField('wPfe3',last.input.cPos3);
+  renderWeights();openTab('weights');
+});
+$('wCopy').addEventListener('click',()=>{
+  const rows=['R.Flo LAB — наважки'];
+  const invalid=Object.keys(SIDES).filter(side=>$('wVolume'+side).value.trim()&&!weightsLast[side]);
+  if(invalid.length){$('wStatus').textContent='Перевірте розрахунок: '+invalid.map(sideName).join(', ')+'.';return;}
+  for(const [side,r] of Object.entries(weightsLast)){
+    rows.push(sideName(side)+': '+showVolume(r.volume));
+    if($('wm'+side).value==='stock')rows.push('Фоновий розчин: '+showVolume(r.stockVol));
+    for(const item of r.rows)rows.push(REAGENTS[item.key].formula+': '+showMass(item.mass));
+    if(r.notice)rows.push(r.notice);
+  }
+  if(rows.length===1){$('wStatus').textContent='Немає валідних розрахунків.';return;}
+  copyText(rows.join('\n'),$('wStatus'));
+});
+$('wReset').addEventListener('click',()=>{setField('wVolumeN','');setField('wVolumeP','');renderWeights();});
+$('convToVolumes').addEventListener('click',()=>{
+  if(!convLast||!positive(convLast.Q)){$('convStatus').textContent='Спочатку визначте електричну ємність.';return;}
+  setField('capacity',convLast.Q);if(positive(convLast.t))setField('time',convLast.t);
+  const count=numeric($('cells').value);
+  if(positive(convLast.U)&&positive(count)&&Number.isInteger(count))setField('voltage',convLast.U/count);
+  selectMode('capacity');openTab('electrolyte');
+});
+// Adjustment
+$('adjustInputs').innerHTML=Object.keys(SIDES).flatMap(side=>SIDES[side].map(k=>'<div class="component-entry" id="ar'+side+k+'"><strong>'+REAGENTS[k].label+' <small>('+REAGENTS[k].formula+')</small></strong><div class="fields">'+fieldMarkup('aa'+side+k,'Фактична, М')+fieldMarkup('at'+side+k,'Цільова, М')+'</div></div>')).join('');
+$('adjStockOthers').innerHTML=['fe3','nh','bor'].map(k=>'<div id="aso'+k+'">'+fieldMarkup('as'+k,REAGENTS[k].label+' у фоні, М')+'</div>').join('');
+let adjustLast=null;
+function buildScope(){
+  const side=$('adjSide').value,select=$('adjScope');select.replaceChildren();
+  for(const k of ['all',...SIDES[side]]){const o=document.createElement('option');o.value=k;o.textContent=k==='all'?'Всі компоненти':REAGENTS[k].label;select.append(o);}
+  renderAdj();
+}
+function renderAdj(){
+  const side=$('adjSide').value,scope=$('adjScope').value||'all',keys=scope==='all'?SIDES[side]:[scope],mixed=$('adjStockType').value==='mixed';
+  for(const s of Object.keys(SIDES))for(const k of SIDES[s])$('ar'+s+k).hidden=s!==side||!keys.includes(k);
+  $('adjStockOthers').hidden=!mixed;for(const k of ['fe3','nh','bor'])$('aso'+k).hidden=!SIDES[side].includes(k);
+  $('adjStockDetails').hidden=!keys.includes('fe2');
+  $('adjResults').hidden=true;$('adjError').hidden=true;$('aStatus').textContent='';adjustLast=null;
+  if(!$('actualVol').value.trim()||!$('plannedVol').value.trim())return;
+  try{
+    const multiplier=$('adjUnit').value==='ml'?0.001:1,Va=numeric($('actualVol').value)*multiplier,Vp=numeric($('plannedVol').value)*multiplier;
+    const targets=Object.fromEntries(keys.map(k=>[k,readRequired('at'+side+k,REAGENTS[k].label+' цільова')]));
+    const actual=Object.fromEntries(keys.map(k=>[k,readRequired('aa'+side+k,REAGENTS[k].label+' фактична')]));
+    const plan=adjustmentPlan(Va,Vp,targets,actual);
+    $('adjPlannedOut').textContent=showVolume(Vp);$('adjFinalOut').textContent=showVolume(plan.Vf);
+    let note=plan.Vf>Vp+1e-9?'Плановий об’єм недостатній для доведення лише додаванням. Новий кінцевий об’єм — '+showVolume(plan.Vf)+'.':'Плановий об’єм підходить.';
+    note+=' Збільшення фактичного об’єму: '+showVolume(Math.max(0,plan.waterSpace))+'.';
+    if(scope!=='all')note+=' Баланс розраховано лише для вибраного компонента; інші не оцінювались.';
+    if(Vp<Va)note+=' Концентрації на плановому об’ємі є лише математичним прогнозом, а не результатом простого розведення.';
+    $('adjVolumeNote').textContent=note;
+    const table=$('adjTable');table.replaceChildren();
+    for(const r of plan.rows)makeRow([REAGENTS[r.key].label,fmt(r.onPlan,5),fmt(r.target,5),r.delta<=1e-9?'Без додавання':showMass(r.mass)],table);
+    const bg=$('adjStockResult');bg.hidden=true;let alternate=null;
+    if(keys.includes('fe2')&&$('adjStockFe').value.trim()){
+      bg.hidden=false;
+      try{
+        const stock={fe2:readRequired('adjStockFe','Fe²⁺ у фоні')};
+        if(mixed)for(const k of SIDES[side].filter(k=>k!=='fe2'))stock[k]=readRequired('as'+k,REAGENTS[k].label+' у фоні');
+        alternate=stockCorrection(plan,stock);
+        const parts=['Варіант з фоновим розчином: '+showVolume(alternate.stockVol)+'.',alternate.notice,'Додаткові наважки: '+alternate.rows.map(r=>REAGENTS[r.key].formula+' — '+showMass(r.mass)).join('; ')+'.','Довести до '+showVolume(plan.Vf)+'.'];
+        if(scope!=='all')parts.push('Потрібно окремо перевірити баланс невибраних компонентів.');
+        bg.textContent=parts.join(' ');
+      }catch(e){bg.textContent='Фон: '+e.message;}
+    }
+    $('adjResults').hidden=false;adjustLast={plan,side,scope,note,alternate};
+  }catch(e){$('adjError').textContent=e.message;$('adjError').hidden=false;}
+}
+$('adjSide').addEventListener('change',buildScope);$('adjScope').addEventListener('change',renderAdj);$('adjStockType').addEventListener('change',renderAdj);
+for(const id of ['actualVol','plannedVol','adjStockFe',...['fe3','nh','bor'].map(k=>'as'+k),...Object.keys(SIDES).flatMap(s=>SIDES[s].flatMap(k=>['aa'+s+k,'at'+s+k]))])$(id).addEventListener('input',renderAdj);
+let prevAdjUnit=$('adjUnit').value;
+$('adjUnit').addEventListener('change',()=>{
+  const unit=$('adjUnit').value,m=prevAdjUnit===unit?1:unit==='ml'?1000:0.001;
+  for(const id of ['actualVol','plannedVol']){const v=numeric($(id).value);if(Number.isFinite(v))setField(id,v*m);}
+  prevAdjUnit=unit;renderAdj();
+});
+function transferAdjust(side){
+  $('adjSide').value=side;buildScope();const v=numeric($('wVolume'+side).value);
+  if(positive(v))setField('plannedVol',v*($('adjUnit').value==='ml'?1000:1));
+  for(const k of SIDES[side])setField('at'+side+k,$('w'+side+k).value);
+  renderAdj();openTab('adjust');
+}
+$('wToAdjustN').addEventListener('click',()=>transferAdjust('N'));$('wToAdjustP').addEventListener('click',()=>transferAdjust('P'));
+$('aReset').addEventListener('click',()=>{
+  for(const id of ['actualVol','plannedVol','adjStockFe',...['fe3','nh','bor'].map(k=>'as'+k),...Object.keys(SIDES).flatMap(s=>SIDES[s].map(k=>'aa'+s+k))])setField(id,'');
+  renderAdj();
+});
+$('aCopy').addEventListener('click',()=>{
+  if(!adjustLast)return;const {plan,side,note,alternate}=adjustLast;
+  const rows=['R.Flo LAB — доведення: '+sideName(side),'Фактичний об’єм: '+showVolume(plan.Va),'Плановий об’єм: '+showVolume(plan.Vp),'Рекомендований об’єм: '+showVolume(plan.Vf),note];
+  for(const r of plan.rows)rows.push(REAGENTS[r.key].label+': на плановий об’єм '+fmt(r.onPlan,5)+' М; ціль '+fmt(r.target,5)+' М; додати '+showMass(r.mass)+' '+REAGENTS[r.key].formula);
+  if(alternate){rows.push('Альтернатива: фон '+showVolume(alternate.stockVol),alternate.notice);for(const r of alternate.rows)rows.push(REAGENTS[r.key].formula+': додатково '+showMass(r.mass));}
+  copyText(rows.join('\n'),$('aStatus'));
+});
+populateRecipeSettings();restoreVol();restoreWeights();restoreAdjustment();buildScope();renderWeights();
+
 selectMode('area');buildConv();buildUnits();
 </script></body></html>
